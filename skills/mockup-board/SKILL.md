@@ -35,8 +35,9 @@ user (2026-11-21): "I want all of my projects to use the new skill." What that d
   rules. If the old way gave the user something they used (a place to leave comments, a "Settled" area for
   decided choices), the new board keeps it.
 
-If a board like this one already exists in the project's files (search for `*board*.html`), reuse its zoom and
-switch code rather than writing new code.
+If a board like this one already exists in this project's own files (search the project's folder for `*board*.html`; boards from other projects don't count), reuse its zoom and
+switch code rather than writing new code, adding any gesture this skill asks for that it lacks (such as the
+middle-button pan, no text selected while dragging, and dots that move with the board).
 
 **Pictures, films and store art** (thumbnails, posters, illustrations) follow ask-first's visual order instead. You
 may lay the samples side by side on a board, but they need no prototype.
@@ -46,20 +47,46 @@ may lay the samples side by side on a board, but they need no prototype.
 One HTML page, published as a private artifact (the claude-artifacts tools), that opens on a dotted canvas.
 
 1. **Moves like Miro.** Ctrl+wheel zooms at the pointer (a trackpad pinch arrives as Ctrl+wheel in browsers, so it
-   works too). The plain wheel and dragging the background pan. There are Fit, +, − and a zoom percentage. Escape or Fit returns to the
-   whole board.
+   works too). The plain wheel and dragging the background pan. **Holding the middle mouse button and dragging pans
+   from anywhere on the board**, over a section or a prototype too, and never starts the browser's auto-scroll.
+   While a drag is moving the board, no text gets selected (switch selection off for the drag, back on when it ends);
+   clicking and typing inside the prototypes still work as usual. Everything on the board moves together: the dotted
+   background, the sections, the row names and "Start here". Every pan moves the dots with the sections, and every
+   zoom spaces them out or packs them in to match, so the dots never sit still while the sections slide over them
+   (for example, set the dots' spacing and position from the same pan and zoom numbers that move the sections). Only
+   the table of contents and the zoom controls stay put on the screen. There are Fit, +, − and a zoom percentage. Escape or
+   Fit returns to the whole board. Why: the user (2026-12-01) found board text getting selected while he moved
+   around, and expected the middle button to move the board as it does in Miro. Later that day he found a board
+   whose dots stayed still while the sections moved: "it is weird for the grid to be static while you move the
+   cards around."
 2. **A table of contents, top left.** A small panel in the top left corner lists every section by number and name
-   ("1. Your projects", "2. While Claude works"). Clicking an entry glides the view to that section. It is open when
+   ("Start here", "1. Home layout", "2. Save button", "Settings: units"); sections with nothing to decide are listed by name alone. Clicking an entry glides the view to that section. It is open when
    the board loads, and only its own hide and show button changes that: clicking an entry, making a choice,
    zooming, Fit or a reset never hides it. When it is open, a jump and Fit frame the board in the space beside it,
-   so no section sits under it. The user (2026-11-22): "I like it to be collapsible, but I will choose when it
+   so no section, and no row name, sits under it. The user (2026-11-22): "I like it to be collapsible, but I will choose when it
    collapses. It shouldn't automatically collapse just because I make a choice." On a
    narrow window (under about 1500 px) it may start hidden, with the button in view. Why: the user (2026-11-22)
    liked "a cool little index or table of contents like in the top left corner" on the first board, as "a good way
    to shortcut to different sections of the board".
-3. **Sections, one per thing to judge.** Each section is a titled frame showing one feature, one option or one
-   state. A "Start here" section, top left, says in a few lines what the board is for, how to move ("hold Ctrl and
-   use the mouse wheel to zoom; drag to move"), and lists each question with the section that answers it.
+3. **Sections: one question each, numbered like the questions, one row per group.**
+   - **One section per question.** A section holds one question and every one of its options, so the user compares
+     them in one place instead of jumping between sections. (A section with nothing to decide, "just try it", is
+     fine too.) Two questions about one screen are still two sections, each showing that screen with the other question set to your pick. A section with two switches is two questions: split it.
+   - **The numbers match.** Question 3 is in section 3, and the hand-over lists it as 3. Sections with nothing to
+     decide get a name and no number, so they never shift the count. Number the questions in board order (row by
+     row, left to right), and use those same numbers everywhere: in the sections, "Start here" and the hand-over.
+   - **One row per group of related questions**, read left to right (for example, a row for sign-up: questions 1
+     to 3; a row for the home screen: 4 and 5), with the row's name at its left. "Start here" sits above the first
+     row. A section with nothing to decide goes in the row of the screen it belongs to, after that row's questions,
+     or in its own row at the end.
+   - **Each section is the size and shape its content needs.** There is no fixed ratio: a phone screen can be tall
+     and narrow, a comparison table wide. Make a section fit the window at readable size (rule 6) when its content allows; when it can't without becoming unreadable (a long flow, a wide table), a larger section is fine;
+     its table-of-contents jump then lands on its top at readable size, and the user moves along it. What every section must have is a clear question with its lettered
+     options.
+   Why: the user (2026-12-01) found option sections he had to jump between to compare, and section numbers that
+   didn't match the question numbers, "kind of jarring"; and panels forced into one shape when more fitted another.
+   A "Start here" section, top left, says in a few lines what the board is for, how to move ("hold Ctrl and use the
+   mouse wheel to zoom; drag, or hold the middle mouse button, to move"), and lists each question by number.
 
    **Every other section opens with a "Why this section" block**, right under its title, before any description
    of how the screen works. It is at most two short lines, in the same place and the same format on every
@@ -70,8 +97,7 @@ One HTML page, published as a private artifact (the claude-artifacts tools), tha
      for". Flag the last one plainly.
    - *What to decide:* the question and its letters, or "nothing to decide, just try it".
 
-   Two option sections that answer the same question (for example 4A and 4B) can share one purpose: the second
-   says "Compare with 4A" instead of repeating it. Why this exists: a section that only said how its screen worked
+   Why this exists: a section that only said how its screen worked
    left the user asking "I don't really understand what the point of this section of the board is for" (2026-11-22).
    It was an idea nobody had asked for, and the section never said so.
 4. **A working prototype inside each section.** Buttons, cards, menus, typing, sliders and opening and closing work
@@ -94,16 +120,18 @@ One HTML page, published as a private artifact (the claude-artifacts tools), tha
    answer in one line, for example "1: B, 2: A", and mark your pick. Which form an option takes:
    - Options that change one part of a screen (a colour, a wording, showing or hiding a feature) are a switch or a
      set of buttons inside that screen's section, labelled with what it changes and set to your pick.
-   - Options that change a whole screen's layout get one section each, side by side (for example "Timeline A" and
-     "Timeline B"), so both can be seen and used at once.
-   - When the user asks to see two things ("show me both"), they always get their own sections, side by side, even
-     when the difference is only a colour: their asking to compare wins over the switch rule above.
+   - Options that change a whole screen (its layout or how it works) are a row of option buttons at the top of the
+     section, "A · B · C", set to your pick. Choosing one swaps the whole prototype in that section for that
+     version, so the section always shows one complete, working version at a time.
+   - The one exception: when the user asks to see two things at once ("show me both", "side by side"), show them
+     side by side inside that one section, both working, each labelled with its letter and your pick marked, still under
+     one question number. No A · B · C buttons are needed there.
 6. **Readable where it lands.** When the table of contents jumps to a section, the body text there reads at normal
-   size (about 12 px on screen or larger), and the whole section fits in the window at 1280 and 1920 px wide. At
+   size (about 12 px on screen or larger), and the whole section fits in the window at 1280 and 1920 px wide, unless it is one of the large sections rule 3 allows. At
    Fit, every section name reads in full.
-7. **Matches the app's themes.** If the app has light and dark, the board has a theme button and both look right.
+7. **Matches the app's themes.** If the app has light and dark, the board has a theme button and both look right. An app with one theme, or no app yet, needs no theme button.
 8. **Always a reset.** Every section with a prototype has a "↺ Reset this screen" button in the same place (top
-   right of the section). It puts that one prototype and its switches back to how they started, without reloading
+   right of the section). It puts that one prototype, its switches and its option buttons back to how they started (your picks), without reloading
    the page or touching other sections. The "Start here" section says where it is. Why: the user (2026-11-21) asked
    for "always offering a reset button" after clicking Approve inside a prototype left no way to try that screen
    again.
@@ -119,7 +147,9 @@ One HTML page, published as a private artifact (the claude-artifacts tools), tha
 ## Check it before the user sees it
 
 1. **Use it the way the user will.** Open it in the built-in browser and use real input: Ctrl+wheel over a card,
-   drag the background, click each table-of-contents entry, every switch and every control inside the prototypes. Then
+   drag the background, drag with the middle button over a prototype, and check that no text was selected after
+   either drag, and that the dots moved with the sections on every drag and zoom (a dot beside a section's corner
+   stays beside that corner). Click each table-of-contents entry, each option button (check the whole prototype swaps), every switch and every control inside the prototypes. Then
    press each section's reset and check it looks exactly as it did on first load. With the table of contents open,
    click several of its entries and make choices, and check it is still open. If a gesture the reference app
    has does nothing, the board is not ready.
@@ -132,5 +162,5 @@ One HTML page, published as a private artifact (the claude-artifacts tools), tha
 ## Hand it over
 
 Put the artifact's link in your message and open it beside the chat. Say in two lines how to move around it. Then
-list the questions, each with its section, its options by letter, and your pick with the reason, so the user can
+list the questions by their numbers (the same numbers as the sections), each with its options by letter, and your pick with the reason, so the user can
 answer in one line. Wait for their answers before building the real thing.

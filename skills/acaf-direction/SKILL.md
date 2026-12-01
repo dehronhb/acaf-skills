@@ -1,6 +1,6 @@
 ---
 name: acaf-direction
-description: The direction check, for any fork in the road on an ACAF project. Understand the problem in the user's terms, find what already exists, lay out the real options with cost and confidence, then decide by "how sure × how costly" whether to act, tell, test small, or stop and ask. Use when you are about to choose a route, approach, tool, library, vendor or test plan; spend real money; change scope or what the product does; drop an approach; or conclude that something can't be done. It applies mid-build as much as at the start, scaled to the size of the fork (see "How much of this to do").
+description: The direction check, for any fork in the road on an ACAF project. Understand the problem in the user's terms, find what already exists, lay out the real options with cost and confidence, then decide by "how sure × how costly" whether to act, tell, test small, or stop and ask. Use when you are about to choose a route, approach, tool, library, vendor or test plan; spend real money; change scope or what the product does; drop an approach; or conclude that something can't be done. It applies mid-build as much as at the start, scaled to the size of the fork (see "How much of this to do"). In projects without an acaf/ folder use direction-check, the same skill without the ACAF records.
 ---
 
 # ACAF Direction — choose the route on purpose
