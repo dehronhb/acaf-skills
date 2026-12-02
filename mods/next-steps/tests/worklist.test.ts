@@ -89,3 +89,13 @@ test('a project with no list and no change gets nothing added', async ($, on) =>
   expect([...store.keys()].some((k) => k.includes('working-list'))).toBe(false)
   expect(context(seen)).not.toContain('working list')
 })
+
+test('an item carries the places to read more, beside his message and in his file', async ($, on) => {
+  const store = new Map<string, string>()
+  const seen = setup(on, store, [{ op: 'add', kind: 'how', text: 'Keep the release record updated', finish: '', scope: 'project', hisWords: 'keep the release record updated', more: [{ where: 'release-record.md', what: 'where it lives' }, { where: '' }, 'junk'] }])
+  await send($, 'keep the release record updated')
+  const saved = JSON.parse(store.get(DIR + 'working-list.json')!)
+  expect(saved.items[0].more).toEqual([{ where: 'release-record.md', what: 'where it lives' }])
+  expect(context(seen)).toContain('- Keep the release record updated More: release-record.md (where it lives).')
+  expect(store.get(DIR + 'working-list.md')).toContain('More: release-record.md (where it lives).')
+})
