@@ -387,7 +387,7 @@ test('a message gets the habits that fit it, from both lists', async ($, on) => 
   stubHabitFiles(on)
   on('session.messages', () => ({ value: [{ role: 'assistant', text: 'Build 7 is ready for you.', toolUses: [] }] }))
   on('model.complete', ($, e) => {
-    prompts.push(e.prompt)
+    if (!String(e.system).includes("short working list")) prompts.push(e.prompt)
     return { value: { isAnswered: true, text: '{"pick": [2, 3]}', usage: USAGE } }
   })
   on('prompt.submit', ($, e) => {
