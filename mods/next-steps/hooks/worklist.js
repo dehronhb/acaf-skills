@@ -69,7 +69,7 @@ export const LIST_KEEPER_SYSTEM = [
   '',
   '# Where to find more',
   'An item often needs more detail than fits in 40 words. Add "more": up to 3 places where the agent can read it, each with what it will find there in a few words. A place is one of:',
-  '- a memory note, by its file name from the memory index you are given ("guide-185.md": the guide gaps found Nov 29);',
+  '- a memory note, by its file name from the memory index you are given ("release-checklist.md": the steps left before the next release);',
   "- a file, pull request or link named in his message or the agent's last reply;",
   "- another chat named in his message or the agent's last reply, by the name it was given there.",
   'Use only places that appear in the inputs; never make up a file name, path or chat. When no place fits, "more" is [].',
